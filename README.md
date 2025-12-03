@@ -7,6 +7,9 @@ A simple shop application with product categorization for coffee and tea product
 - Product categorization (Coffee and Tea)
 - Product catalog management
 - Query products by category
+- **View detailed product information** (NEW)
+- **Interactive product detail viewer** (NEW)
+- **Related products suggestions** (NEW)
 - Type-safe product handling with Python dataclasses
 
 ## Installation
@@ -52,35 +55,83 @@ python sample_data.py
 
 This will display all sample coffee and tea products in the catalog.
 
+### Viewing Product Details (NEW)
+
+Run the interactive product detail viewer:
+
+```bash
+python product_detail.py
+```
+
+This will launch an interactive CLI where you can:
+- List all products with their IDs
+- View detailed information for any product by ID
+- See related products from the same category
+
+You can also use the product detail functionality programmatically:
+
+```python
+from product import ProductCatalog, ProductCategory
+from product_detail import view_product_detail, get_related_products
+from sample_data import load_sample_products
+from decimal import Decimal
+
+# Create and load catalog
+catalog = ProductCatalog()
+load_sample_products(catalog)
+
+# View detailed information for product ID 1
+view_product_detail(catalog, product_id=1)
+
+# Get related products for a product
+related = get_related_products(catalog, product_id=1, limit=3)
+for product in related:
+    print(f"{product.name} - ${product.price}")
+```
+
 ## Testing
 
-Run the unit tests:
+Run all unit tests:
 
 ```bash
 python -m unittest test_product.py
+python -m unittest test_product_detail.py
 ```
 
 Or run with verbose output:
 
 ```bash
 python -m unittest test_product.py -v
+python -m unittest test_product_detail.py -v
+```
+
+Run all tests together:
+
+```bash
+python -m unittest discover -v
 ```
 
 ## Project Structure
 
 - `product.py` - Core product models and catalog functionality
+- `product_detail.py` - Product detail view functionality (NEW)
 - `sample_data.py` - Sample product data and demonstration
-- `test_product.py` - Comprehensive unit tests
+- `test_product.py` - Unit tests for core functionality
+- `test_product_detail.py` - Unit tests for detail view functionality (NEW)
 - `__init__.py` - Package initialization
 
 ## Issue Implementation
 
-This implementation addresses Issue TS-4: Basic product categorization
-
-### Implemented Features:
+### TS-4: Basic product categorization
 - Products are organized into COFFEE and TEA categories
 - Easy filtering and retrieval by category
 - Type-safe category handling with enums
+
+### TS-3: View detailed product information (NEW)
+- Click/select a product to view detailed information
+- Display product ID, name, category, price, and description
+- Show related products from the same category
+- Interactive CLI for browsing product details
 - Comprehensive test coverage
 - Clean, maintainable code structure
 
@@ -118,3 +169,22 @@ Methods:
 - `get_product_by_id(id)`: Get product by ID
 - `get_all_products()`: Get all products
 - `get_categories()`: Get all available categories
+
+### Product Detail Functions (NEW)
+
+#### view_product_detail(catalog, product_id, show_related=True)
+View detailed information for a product by ID.
+- Returns: `True` if product found, `False` otherwise
+
+#### get_related_products(catalog, product_id, limit=5)
+Get related products from the same category.
+- Returns: List of related products (excluding the current product)
+
+#### display_product_detail(product, related_products=None)
+Display formatted product details to console.
+
+#### list_all_products_summary(catalog)
+Display a summary list of all products with their IDs.
+
+#### interactive_product_viewer(catalog)
+Launch an interactive CLI for browsing product details.
